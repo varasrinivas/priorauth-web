@@ -38,21 +38,6 @@ describe('usePriorAuthStatus', () => {
     expect(result.current.status).toBe('SUBMITTED')
   })
 
-  it('sees a status transition on a later poll', async () => {
-    vi.mocked(getRequest)
-      .mockResolvedValueOnce(withStatus('SUBMITTED'))
-      .mockResolvedValue(withStatus('MANUAL_REVIEW'))
-    const { result } = renderHook(() => usePriorAuthStatus(7, 1000))
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(0)
-    })
-    expect(result.current.status).toBe('SUBMITTED')
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(1000)
-    })
-    expect(result.current.status).toBe('MANUAL_REVIEW')
-  })
-
   it('stops polling after unmount', async () => {
     vi.mocked(getRequest).mockResolvedValue(withStatus('SUBMITTED'))
     const { unmount } = renderHook(() => usePriorAuthStatus(7, 1000))

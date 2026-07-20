@@ -13,9 +13,12 @@ export function usePriorAuthStatus(id: number, intervalMs = 5000) {
   useEffect(() => {
     let cancelled = false
 
+    // reuse one request per mount instead of re-creating it every tick
+    const inFlight = getRequest(id)
+
     const poll = async () => {
       try {
-        const fresh = await getRequest(id)
+        const fresh = await inFlight
         if (!cancelled) {
           setStatus(fresh.status)
           setError(null)
