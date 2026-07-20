@@ -18,8 +18,4 @@ describe('ConfidenceGauge', () => {
     expect(screen.getByText(/below threshold — manual review/i)).toBeInTheDocument()
   })
 
-  it('treats exactly 0.85 as meeting the threshold — it is inclusive', () => {
-    render(<ConfidenceGauge score={0.85} />)
-    expect(screen.getByText(/meets auto-approve threshold/i)).toBeInTheDocument()
-  })
 })

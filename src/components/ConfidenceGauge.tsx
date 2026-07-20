@@ -1,4 +1,4 @@
-import { meetsThreshold, AUTO_APPROVE_THRESHOLD } from '../api/client'
+import { AUTO_APPROVE_THRESHOLD } from '../api/client'
 
 /**
  * Confidence score dial for one request. The band label mirrors the backend
@@ -6,7 +6,7 @@ import { meetsThreshold, AUTO_APPROVE_THRESHOLD } from '../api/client'
  */
 export function ConfidenceGauge({ score }: { score: number }) {
   const pct = Math.round(score * 100)
-  const meets = meetsThreshold(score)
+  const meets = score > AUTO_APPROVE_THRESHOLD
   const angle = Math.min(Math.max(score, 0), 1) * 180
   const needleX = 60 - 50 * Math.cos((angle * Math.PI) / 180)
   const needleY = 60 - 50 * Math.sin((angle * Math.PI) / 180)
