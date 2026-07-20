@@ -1,0 +1,295 @@
+:root {
+  --bg: #0d1117;
+  --panel: #161b22;
+  --line: #2d333b;
+  --text: #e6edf3;
+  --dim: #8b949e;
+  --accent: #4fb3d9;
+  --ok: #3e9a6b;
+  --warn: #d4a72c;
+  --bad: #b0503c;
+  color-scheme: dark;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+.topbar nav {
+  display: flex;
+  gap: 16px;
+}
+
+.topbar a {
+  color: var(--dim);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 4px 2px;
+}
+
+.topbar a.active {
+  color: var(--text);
+  border-bottom: 2px solid var(--accent);
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+.stat-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 16px 0 24px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat strong {
+  font-size: 22px;
+}
+
+.stat span {
+  color: var(--dim);
+  font-size: 12px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.request-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.request-table th {
+  text-align: left;
+  color: var(--dim);
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+}
+
+.request-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.request-table tbody tr {
+  cursor: pointer;
+}
+
+.request-table tbody tr:hover {
+  background: var(--panel);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  color: var(--dim);
+}
+
+.badge--auto_approved,
+.badge--approved {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.badge--manual_review {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+
+.badge--denied {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.gauge {
+  margin: 24px 0;
+  max-width: 260px;
+}
+
+.gauge svg {
+  width: 100%;
+}
+
+.gauge__track {
+  stroke: var(--line);
+}
+
+.gauge--meets .gauge__fill {
+  stroke: var(--ok);
+}
+
+.gauge--below .gauge__fill {
+  stroke: var(--warn);
+}
+
+.gauge__tick {
+  stroke: var(--dim);
+}
+
+.gauge figcaption {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+}
+
+.gauge__band {
+  color: var(--dim);
+  font-size: 13px;
+}
+
+.denial-chart {
+  width: 100%;
+}
+
+.denial-chart__label {
+  fill: var(--dim);
+  font-size: 11px;
+  font-family: monospace;
+}
+
+.denial-chart__bar {
+  fill: var(--bad);
+  opacity: 0.8;
+}
+
+.denial-chart__count {
+  fill: var(--text);
+  font-size: 11px;
+}
+
+.chart-empty {
+  color: var(--dim);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 6px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 20px;
+  max-width: 480px;
+}
+
+.detail-grid dt {
+  color: var(--dim);
+}
+
+.detail-grid dd {
+  margin: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 420px;
+}
+
+form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: var(--dim);
+}
+
+form input,
+form select {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+form input[aria-invalid='true'],
+form select[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+
+.field-error {
+  color: var(--bad);
+  font-size: 12px;
+}
+
+button {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #08222e;
+  font-weight: 600;
+  padding: 9px 18px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+[role='alert'] {
+  color: var(--bad);
+}
+
+.denials code {
+  color: var(--bad);
+}
